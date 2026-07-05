@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
+
         playerInputsController = GetComponent<PlayerInputsController>();
         playerMovementController = GetComponent<PlayerMovementController>();
         playerStatesController = GetComponent<PlayerStatesController>();
