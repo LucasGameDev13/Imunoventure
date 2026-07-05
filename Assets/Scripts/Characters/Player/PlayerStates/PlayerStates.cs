@@ -43,7 +43,7 @@ public class PlayerStates : StateController
     protected bool CanWalk()
     {
         float inputX = playerController.PlayerInputs.GetPlayerInput().x;
-        bool isWall = playerController.playerCollision.IsWallChecked();
+        bool isWall = playerController.PlayerCollision.IsWallChecked();
         int facing = playerController.PlayerMovement.FacingDir;
 
         if (inputX == 0 || (isWall && (inputX == facing)))

@@ -21,7 +21,7 @@ public class PlayerFallState : PlayerAirState
     {
         base.OnUpdate();
 
-        if(playerController.playerCollision.IsGroundChecked())
+        if(playerController.PlayerCollision.IsGroundChecked())
         {
             ChangeStateTo(playerController.PlayerStates.PlayerIdle);
             return;

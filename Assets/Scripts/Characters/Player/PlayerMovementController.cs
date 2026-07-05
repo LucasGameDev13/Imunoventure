@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class PlayerMovementController : MonoBehaviour
 {
+    private PlayerController playerController;
     private Rigidbody2D rb;
 
     [Header("Movement Settings")]
@@ -32,6 +33,7 @@ public class PlayerMovementController : MonoBehaviour
 
     private void Awake()
     {
+        playerController = GetComponent<PlayerController>();
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -71,6 +73,8 @@ public class PlayerMovementController : MonoBehaviour
         rb.gravityScale = 0f;
 
         rb.linearVelocity = new Vector2(facingDir * dashForce, 0);
+
+        playerController.PlayerVFX.PlayDashTrail(dashDuration);
 
         yield return new WaitForSeconds(dashDuration);
 

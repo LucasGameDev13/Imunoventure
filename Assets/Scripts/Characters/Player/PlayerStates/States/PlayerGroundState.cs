@@ -23,13 +23,13 @@ public class PlayerGroundState : PlayerStates
     {
         base.OnUpdate();
 
-        if(!playerController.playerCollision.IsGroundChecked())
+        if(!playerController.PlayerCollision.IsGroundChecked())
         {
             ChangeStateTo(playerController.PlayerStates.PlayerFall);
             return;
         }
 
-        if (playerController.PlayerInputs.GetPlayerJumpInput() && playerController.playerCollision.IsGroundChecked())
+        if (playerController.PlayerInputs.GetPlayerJumpInput() && playerController.PlayerCollision.IsGroundChecked())
         {
             ChangeStateTo(playerController.PlayerStates.PlayerJump);
         }

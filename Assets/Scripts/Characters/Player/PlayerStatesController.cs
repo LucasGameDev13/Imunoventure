@@ -21,9 +21,9 @@ public class PlayerStatesController : MonoBehaviour
     {
         PlayerIdle = new PlayerIdleState(stateMachine, "Idle", playerController);
         PlayerWalk = new PlayerWalkState(stateMachine, "Walk", playerController);
+        PlayerDash = new PlayerDashState(stateMachine, "Dash", playerController);
         PlayerJump = new PlayerJumpState(stateMachine, "Jump", playerController);
         PlayerFall = new PlayerFallState(stateMachine, "Jump", playerController);
-        PlayerDash = new PlayerDashState(stateMachine, "Dash", playerController);
 
         stateMachine.InitializeState(PlayerIdle);
     }
