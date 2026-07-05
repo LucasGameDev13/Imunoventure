@@ -16,16 +16,18 @@ public class PlayerIdleState : PlayerGroundState
     public override void OnFixedUpdate()
     {
         base.OnFixedUpdate();
+
     }
 
     public override void OnUpdate()
     {
         base.OnUpdate();
 
-        if (playerController.PlayerInputs.GetPlayerInput().x != 0)
+        if(CanWalk())
         {
             ChangeStateTo(playerController.PlayerStates.PlayerWalk);
         }
+
     }
 
     public override void OnExit()

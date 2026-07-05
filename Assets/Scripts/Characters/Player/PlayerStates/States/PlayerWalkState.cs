@@ -11,17 +11,9 @@ public class PlayerWalkState : PlayerGroundState
         base.OnEnter();
     }
 
-
     public override void OnFixedUpdate()
     {
         base.OnFixedUpdate();
-
-
-        if(playerController.PlayerInputs.GetPlayerInput().x == 0)
-        {
-            ChangeStateTo(playerController.PlayerStates.PlayerIdle);
-            return;
-        }
 
         playerController.PlayerMovement.SetPlayerMovement(playerController.PlayerInputs.GetPlayerInput());
     }
@@ -29,6 +21,13 @@ public class PlayerWalkState : PlayerGroundState
     public override void OnUpdate()
     {
         base.OnUpdate();
+
+        if (!CanWalk())
+        {
+            ChangeStateTo(playerController.PlayerStates.PlayerIdle);
+            return;
+        }
+
     }
 
     public override void OnExit()

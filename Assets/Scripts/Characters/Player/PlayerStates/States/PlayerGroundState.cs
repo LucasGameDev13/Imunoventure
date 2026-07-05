@@ -22,10 +22,23 @@ public class PlayerGroundState : PlayerStates
     public override void OnUpdate()
     {
         base.OnUpdate();
+
+        if(!playerController.playerCollision.IsGroundChecked())
+        {
+            ChangeStateTo(playerController.PlayerStates.PlayerFall);
+            return;
+        }
+
+        if (playerController.PlayerInputs.GetPlayerJumpInput() && playerController.playerCollision.IsGroundChecked())
+        {
+            ChangeStateTo(playerController.PlayerStates.PlayerJump);
+        }
     }
 
     public override void OnExit()
     {
         base.OnExit();
     }
+
+    
 }

@@ -416,6 +416,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &22529334
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 22529335}
+  m_Layer: 0
+  m_Name: WallCheckPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &22529335
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 22529334}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1657123508}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &26573744
 GameObject:
   m_ObjectHideFlags: 0
@@ -551,7 +582,7 @@ GameObject:
   - component: {fileID: 89684770}
   - component: {fileID: 89684769}
   - component: {fileID: 89684768}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ground_Env
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2840,7 +2871,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 153691884, guid: 6c762491a9e371243926e15d53c66447, type: 3}
+  m_Sprite: {fileID: 913566811, guid: 04ae776fddb31e746ade83a3bee21be1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2983,6 +3014,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1148846593
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1148846594}
+  m_Layer: 0
+  m_Name: GroundCheckPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1148846594
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148846593}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1657123508}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1309633454
 GameObject:
@@ -7372,6 +7434,7 @@ GameObject:
   - component: {fileID: 1657123513}
   - component: {fileID: 1657123512}
   - component: {fileID: 1657123514}
+  - component: {fileID: 1657123515}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -7393,6 +7456,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 591651307}
+  - {fileID: 1148846594}
+  - {fileID: 22529335}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &1657123509
@@ -7407,10 +7472,10 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 1.3
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 2.3
   m_Material: {fileID: 6200000, guid: cf1364c9c71da884384d095591750152, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -7456,8 +7521,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.249555}
-  m_Size: {x: 0.5, y: 1.49911}
+  m_Offset: {x: 0.026571155, y: -0.17399585}
+  m_Size: {x: 0.6829245, y: 2.091437}
   m_Direction: 0
 --- !u!114 &1657123511
 MonoBehaviour:
@@ -7483,7 +7548,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30d5a9ff2938c7a478cba9dee56f2519, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movementSpeed: 5
+  movementSpeed: 6
+  movementSpeedMultiplier: 0.9
+  jumpForce: 13
+  dashForce: 20
+  dashDuration: 0.2
+  dashCoolDown: 1.5
 --- !u!114 &1657123513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7508,6 +7578,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c6a7603a14c9064e88ad35a07a4c143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1657123515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657123507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa1d2e76ee46ccb49b0053953ee9cf6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundCheckPoint: {fileID: 1148846594}
+  groundCheckDistance: 1.4
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  wallCheckPoint: {fileID: 22529335}
+  wallCheckDistance: 0.5
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &1976952851
 GameObject:
   m_ObjectHideFlags: 0
