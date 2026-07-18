@@ -7,6 +7,8 @@ public class PlayerInputsController : MonoBehaviour
     private Vector2 movementInput;
     private bool jumpInput;
     private bool dashInput;
+    private bool attackInput;
+    private bool powerupInput;
 
     private void Awake()
     {
@@ -41,5 +43,15 @@ public class PlayerInputsController : MonoBehaviour
     public bool GetPlayerDashInput()
     {
         return dashInput = gameInputsAction.Player.Dash.WasPerformedThisFrame();
+    }
+
+    public bool GetPlayerAttackInput()
+    {
+        return attackInput = gameInputsAction.Player.Attack.WasPerformedThisFrame();
+    }
+
+    public bool GetPlayerPowerupInput()
+    {
+        return powerupInput = gameInputsAction.Player.Powerup.WasPerformedThisFrame();
     }
 }

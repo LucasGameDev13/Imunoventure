@@ -11,7 +11,7 @@ public class PlayerDashState : PlayerStates
     {
         base.OnEnter();
 
-        playerController.PlayerMovement.SetPlayerDash();
+        playerController.PlayerMovement.ApplyDash();
     }
 
     public override void OnExit()

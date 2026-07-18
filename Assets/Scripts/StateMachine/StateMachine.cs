@@ -31,6 +31,11 @@ public class StateMachine
         currentState.OnEnter();
     }
 
+    public void StateTriggerCalled()
+    {
+        currentState.StateTriggerCalled();
+    }
+
     public void SwitchStateMachineOff()
     {
         switchOffStateMachine = true;
