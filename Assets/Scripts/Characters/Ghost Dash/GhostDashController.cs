@@ -16,12 +16,12 @@ public class GhostDashController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
     }
 
-    public void SetupCloneVFX(Sprite _sr, Vector3 _position, Quaternion _rotation, Vector2 _scale)
+    public void SetupCloneVFX(Sprite _sr, Vector3 _position, Quaternion _rotation, bool _flipX)
     {
         this.sr.sprite = _sr;
+        this.sr.flipX = _flipX;
         transform.position = _position;
         transform.rotation = _rotation;
-        transform.localScale = _scale;
     }
 
     public IEnumerator FadeoutClone()

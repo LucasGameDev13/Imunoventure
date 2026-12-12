@@ -12,10 +12,14 @@ public class PlayerDashState : PlayerStates
         base.OnEnter();
 
         playerController.PlayerMovement.ApplyDash();
+        playerController.PlayerAudio.PlayPlayerDashAudio();
+        playerController.PlayerMovement.SetDashInvincibility(true);
     }
 
     public override void OnExit()
     {
+        playerController.PlayerMovement.SetDashInvincibility(false);
+
         base.OnExit();
     }
 

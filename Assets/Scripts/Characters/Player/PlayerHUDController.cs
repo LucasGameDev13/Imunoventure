@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,11 +9,11 @@ public class PlayerHUDController : MonoBehaviour
 
     [SerializeField] private Image healthBarFill;
 
-    [SerializeField] private HUDGaugeElement attackGauge;
-
     [SerializeField] private HUDGaugeElement dashGauge;
 
     [SerializeField] private HUDGaugeElement powerUpGauge;
+
+    [SerializeField] private TextMeshProUGUI npcCountText;
 
     private void Awake()
     {
@@ -23,11 +24,26 @@ public class PlayerHUDController : MonoBehaviour
     {
         playerController.PlayerHealth.OnHealthChanged -= UpdateHealthBar;
         playerController.PlayerHealth.OnHealthChanged += UpdateHealthBar;
+
+        playerController.PlayerVFX.OnPowerupProgressChanged -= UpdatePowerUpGauge;
+        playerController.PlayerVFX.OnPowerupProgressChanged += UpdatePowerUpGauge;
+
+        playerController.PlayerNPCTalkTrackerController.OnTalkedCountChanged -= UpdateNPCCount;
+        playerController.PlayerNPCTalkTrackerController.OnTalkedCountChanged += UpdateNPCCount;
+
+        UpdateNPCCount(playerController.PlayerNPCTalkTrackerController.TalkedCount, playerController.PlayerNPCTalkTrackerController.TotalNPCs);
     }
 
     private void OnDisable()
     {
         playerController.PlayerHealth.OnHealthChanged -= UpdateHealthBar;
+        playerController.PlayerVFX.OnPowerupProgressChanged -= UpdatePowerUpGauge;
+        playerController.PlayerNPCTalkTrackerController.OnTalkedCountChanged -= UpdateNPCCount;
+    }
+
+    public void UpdateNPCCount(int talked, int total)
+    {
+        npcCountText.text = $"{talked} / {total}";
     }
 
     public void UpdateHealthBar(float health)
@@ -35,7 +51,7 @@ public class PlayerHUDController : MonoBehaviour
         healthBarFill.fillAmount = Mathf.Clamp01(health);
     }
 
-    public void UpdateAttackGauge(float timer) => attackGauge.UpdateGaugeTimer(timer);
+
     public void UpdateDashGauge(float timer) => dashGauge.UpdateGaugeTimer(timer);
     public void UpdatePowerUpGauge(float timer) => powerUpGauge.UpdateGaugeTimer(timer);
 
@@ -53,7 +69,7 @@ public class PlayerHUDController : MonoBehaviour
 
             fillImage.fillAmount = timerNormalized;
 
-            if(timerNormalized == 1)
+            if (timerNormalized == 1)
             {
                 feedBackImage.color = feedBackColors[0];
             }

@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - GameoverArea
+  - Platform
+  - Powerup
   layers:
   - Default
   - TransparentFX
@@ -12,13 +15,13 @@ TagManager:
   - Water
   - UI
   - Enemy
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Platform
+  - Player
+  - Boss
+  - Paths
+  - DashInvincible
+  - Collectable
+  - Door
   - 
   - 
   - 
@@ -38,8 +41,23 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 3036579971
+    locked: 0
+  - name: Spikes
+    uniqueID: 2498945245
+    locked: 0
+  - name: Door
+    uniqueID: 3341086865
+    locked: 0
+  - name: Ground
+    uniqueID: 3718107857
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: FrontObjects
+    uniqueID: 1172046127
     locked: 0
   m_RenderingLayers:
   - Default

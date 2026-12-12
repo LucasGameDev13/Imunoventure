@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b27421e9dcb4645a94dfabd12d69a7, type: 3}
+  m_Name: NPCLevel3_1_Dialogue
+  m_EditorClassIdentifier: 
+  npcImage: {fileID: 745124630, guid: 88ed57acacb129e4c987895de0853453, type: 3}
+  lines:
+  - speaker: 0
+    text: "Tio Ant\xF4nio estava com tuberculose e n\xF3s \xEDamos direto at\xE9
+      a casa dele."
+  - speaker: 1
+    text: "O contato constante com ele sem prote\xE7\xE3o foi o ponto de partida?"
+  - speaker: 0
+    text: "Exatamente. O que ser\xE1 que poder\xEDamos ter feito para evitar que
+      esse contato desse in\xEDcio a essa infec\xE7\xE3o?"

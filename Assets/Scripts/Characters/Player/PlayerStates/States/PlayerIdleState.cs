@@ -9,7 +9,7 @@ public class PlayerIdleState : PlayerGroundState
     public override void OnEnter()
     {
         base.OnEnter();
-        playerController.PlayerMovement.SetPlayerMovement(Vector2.zero);
+        playerController.PlayerMovement.SetMovement(Vector2.zero);
     }
 
 

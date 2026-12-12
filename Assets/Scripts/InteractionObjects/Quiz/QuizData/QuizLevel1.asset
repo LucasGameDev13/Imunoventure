@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0c0b32290b2da49a08d4b76034ec3f, type: 3}
+  m_Name: QuizLevel1
+  m_EditorClassIdentifier: 
+  npcImage: {fileID: 745124630, guid: 88ed57acacb129e4c987895de0853453, type: 3}
+  introLines:
+  - speaker: 0
+    text: "Os outros gl\xF3bulos conseguiram reunir v\xE1rias pistas importantes
+      sobre esse invasor que estamos enfrentando."
+  - speaker: 1
+    text: "Sim, eu conversei com eles. Analisei o meio de cont\xE1gio pelo ar, os
+      sintomas cl\xEDnicos e a evolu\xE7\xE3o do quadro."
+  - speaker: 0
+    text: "\xD3timo! Com base nas informa\xE7\xF5es que eles te deram, voc\xEA consegue
+      dizer qual doen\xE7a estamos combatendo?"
+  question: "Com as informa\xE7\xF5es coletadas pelos outros gl\xF3bulos, qual doen\xE7a
+    estamos combatendo?"
+  answers:
+  - Gripe
+  - Diarreia
+  - Tuberculose
+  - Verminose
+  correctIndex: 2
+  wrongFeedbacks:
+  - "N\xE3o me parece ser isso."
+  - Tem certeza?
+  - 
+  - "Melhor avaliar novamente as evid\xEAncias que temos."
+  successLines:
+  - speaker: 0
+    text: "Na mosca! A transmiss\xE3o a\xE9rea, a tosse persistente, a febre baixa,
+      a sudorese noturna e a perda de peso apontam exatamente para a tuberculose.
+      Vou liberar a passagem agora mesmo!"
+  - speaker: 1
+    text: "Perfeito! Agora que sabemos exatamente o que estamos enfrentando, vamos
+      eliminar essa infec\xE7\xE3o de vez."
+  summaryText: "Investiga\xE7\xE3o conclu\xEDda: identificamos que o invasor transmitido
+    pelo ar, que causa tosse persistente, febre baixa, sudorese noturna, cansa\xE7o,
+    falta de apetite, perda de peso e risco de evolu\xE7\xE3o cr\xF4nica, \xE9 a
+    Tuberculose. A passagem est\xE1 liberada!"

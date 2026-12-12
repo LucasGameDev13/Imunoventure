@@ -29,9 +29,16 @@ public class PlayerGroundState : PlayerStates
             return;
         }
 
-        if (playerController.PlayerInputs.GetPlayerJumpInput() && playerController.PlayerCollision.IsGroundChecked())
+        if (CanJump())
         {
             ChangeStateTo(playerController.PlayerStates.PlayerJump);
+            return;
+        }
+
+        if(CanAttack())
+        {
+            ChangeStateTo(playerController.PlayerStates.PlayerAttack);
+            return;
         }
     }
 

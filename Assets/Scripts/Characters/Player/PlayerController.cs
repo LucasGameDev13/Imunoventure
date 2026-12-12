@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : EntityController
 {
     private PlayerInputsController playerInputsController;
 
@@ -18,22 +18,30 @@ public class PlayerController : MonoBehaviour
 
     private PlayerVFXController playerVFXController;
 
+    private PlayerAudioController playerAudioController;
+
     private PlayerHUDController playerHUDController;
+    private PlayerNPCTalkTrackerController playerNPCTalkTrackerController;
 
     #region Properties
     public PlayerInputsController PlayerInputs { get { return playerInputsController; } }
-    public PlayerMovementController PlayerMovement { get { return  playerMovementController; } }
+    public PlayerMovementController PlayerMovement { get { return playerMovementController; } }
     public PlayerCombatController PlayerCombat { get { return playerCombatController; } }
     public PlayerHealthController PlayerHealth { get { return playerHealthController; } }
     public PlayerStatesController PlayerStates { get { return playerStatesController; } }
     public PlayerAnimationController PlayerAnim { get { return playerAnimatorController; } }
-    public PlayerCollisionController PlayerCollision { get {  return playerCollisionController; } }
+    public PlayerCollisionController PlayerCollision { get { return playerCollisionController; } }
     public PlayerVFXController PlayerVFX { get { return playerVFXController; } }
+    public PlayerAudioController PlayerAudio { get { return playerAudioController; } }
     public PlayerHUDController PlayerHUD { get { return playerHUDController; } }
+    public PlayerNPCTalkTrackerController PlayerNPCTalkTrackerController { get { return playerNPCTalkTrackerController; } }
     #endregion
 
-    private void Awake()
+
+    protected override void Awake()
     {
+        base.Awake();
+
         playerInputsController = GetComponent<PlayerInputsController>();
 
         playerMovementController = GetComponent<PlayerMovementController>();
@@ -50,7 +58,10 @@ public class PlayerController : MonoBehaviour
 
         playerVFXController = GetComponent<PlayerVFXController>();
 
+        playerAudioController = GetComponent<PlayerAudioController>();
+
         playerHUDController = GetComponentInChildren<PlayerHUDController>();
+        playerNPCTalkTrackerController = GetComponentInChildren<PlayerNPCTalkTrackerController>();
     }
 
 }

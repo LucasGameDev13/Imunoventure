@@ -1,28 +1,42 @@
 using System;
 using UnityEngine;
 
-public class PlayerHealthController : MonoBehaviour, IDamageable
+public class PlayerHealthController : EntityHealthController
 {
-    [SerializeField] private float maxHealth = 100f;
-
-    private float currentHealth;
-
+    private PlayerController playerController;
     public event Action<float> OnHealthChanged;
 
-    void Start()
+    protected override void Awake()
     {
-        currentHealth = maxHealth;        
+        base.Awake();
+        playerController = GetComponent<PlayerController>();
     }
 
-    public void TakeDamage(float amount)
+    protected override void Start()
     {
-        currentHealth -= amount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        base.Start();
+        InvokeHealthChanged(); // Garante que a HUD inicia cheia
+    }
+
+    public override void TakeDamage(float amount)
+    {
+        if (isInvincible || isDead) { return; }
+
+        base.TakeDamage(amount);
+        playerController.PlayerAudio.PlayPlayerHitAudio();
+        InvokeHealthChanged();
+    }
+
+    public override void FatalDamage()
+    {
+        base.FatalDamage();
         InvokeHealthChanged();
     }
 
     public void Heal(float amount)
     {
+        if (isDead) { return; }
+
         currentHealth += amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         InvokeHealthChanged();
@@ -31,5 +45,12 @@ public class PlayerHealthController : MonoBehaviour, IDamageable
     private void InvokeHealthChanged()
     {
         OnHealthChanged?.Invoke(currentHealth / maxHealth);
+    }
+
+    protected override void Die()
+    {
+        base.Die();
+        GameManagerController.Instance?.AudioControl.PlayPlayerDeathAudio();
+        playerController.PlayerStates.stateMachine.OnChangeState(playerController.PlayerStates.PlayerDead);
     }
 }

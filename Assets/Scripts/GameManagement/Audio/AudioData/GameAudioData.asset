@@ -1,0 +1,198 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d50da1273bc17541a97eb30aee7a48d, type: 3}
+  m_Name: GameAudioData
+  m_EditorClassIdentifier: 
+  playerSoundData:
+  - soundNameId: PlayerJumpSound
+    soundClip: {fileID: 8300000, guid: 993a348335d4ad24689ab0bb650574fe, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: PlayerWalkSound
+    soundClip: {fileID: 8300000, guid: f96d69c9676893c4e89cb80edfe2bcb8, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 1
+  - soundNameId: PlayerAttackSound
+    soundClip: {fileID: 8300000, guid: 6399cde28f41b234ab3e9224aa5f8283, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: PlayerDashSound
+    soundClip: {fileID: 8300000, guid: 4ced2ca7120fd304d89f702c145451ce, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: PlayerHitSound
+    soundClip: {fileID: 8300000, guid: 0e546b61e5521fd46807971cf9dc4d83, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  gameSoundData:
+  - soundNameId: GameButtonEntrySound
+    soundClip: {fileID: 8300000, guid: 73d1ead7b5b99044d95fe5447095ff7d, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: GameButtonClickSound
+    soundClip: {fileID: 8300000, guid: 06f055f3d7674f64d82cdea77d63101e, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: GameHomeBGMusicSound
+    soundClip: {fileID: 8300000, guid: 1ecdf42053decf5418e545e9b0427ac9, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: GameLevel1BGMusicSound
+    soundClip: {fileID: 8300000, guid: 1122f2b0dbcadbd4ca9a92e9eaf9183f, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: GameLevel2BGMusicSound
+    soundClip: {fileID: 8300000, guid: 67f821586d5469b45bf28576413229b9, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: GameLevel3BGMusicSound
+    soundClip: {fileID: 8300000, guid: b8b86ecaa97334748ab09bf1bb9586c6, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: GameLevelBossFightMusicSound
+    soundClip: {fileID: 8300000, guid: 5be78f36a42e17948a100235ab7a175d, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: GameOverLoseBGMusicSound
+    soundClip: {fileID: 8300000, guid: 1c0974ffddf383e43aa8e3faffa1e4cb, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: GameOverWinBGMusicSound
+    soundClip: {fileID: 8300000, guid: a605a6fd66572084fa17244ad5c6f3d3, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: PlayerDeathSound
+    soundClip: {fileID: 8300000, guid: 7e68036be6d48624ea4475c663a33500, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: EnemyDeathSound
+    soundClip: {fileID: 8300000, guid: 89f3d3a5ebaad1a49936eb4f973a4aee, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: BossDeathSound
+    soundClip: {fileID: 8300000, guid: 9d766103df422334b82bb8be92c76386, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: CollectablePowerupSound
+    soundClip: {fileID: 8300000, guid: e4a9f0b494301634192a8e979204c518, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: CollectableCoinSound
+    soundClip: {fileID: 8300000, guid: 9f7b353c81d278f41a178231a00e1f19, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: CollectableHealthSound
+    soundClip: {fileID: 8300000, guid: e28bc10776afc3443959c1f4615f0d43, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: PlayerPowerupSound
+    soundClip: {fileID: 8300000, guid: 51c391809da096b41b02e807f0d6a1b9, type: 3}
+    audioType: 0
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 1
+  enemySoundData:
+  - soundNameId: EnemyCoff1Sound
+    soundClip: {fileID: 8300000, guid: 1bd12300ff9fd194aaa6763e9393508d, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: EnemyCoff2Sound
+    soundClip: {fileID: 8300000, guid: a24355a739268524bafca7874a84b825, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: EnemyCoff3Sound
+    soundClip: {fileID: 8300000, guid: d99525cd5ed45c84f9905fc796c22844, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: EnemyGrunt1Sound
+    soundClip: {fileID: 8300000, guid: 19a816a6f80e57b43a784d4384bf8d25, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  - soundNameId: EnemyGrunt2Sound
+    soundClip: {fileID: 8300000, guid: d2869a08a6c223b49ae3b28327b0b4c0, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 1
+    playInLoop: 1
+  bossSoundData:
+  - soundNameId: BossBiteSound
+    soundClip: {fileID: 8300000, guid: 612047f8f4c320f4eab8304d18cba8df, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: BossHitSound
+    soundClip: {fileID: 8300000, guid: aef03b953e386cb4382596298b5c0993, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: BossSplitSound
+    soundClip: {fileID: 8300000, guid: 1197663723c88df499eaa2452aeecc3b, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0
+  - soundNameId: BossSummonSound
+    soundClip: {fileID: 8300000, guid: a34d08c6bb256e54f9b459c82dad5988, type: 3}
+    audioType: 1
+    soundVolume: 1
+    playOnAwake: 0
+    playInLoop: 0

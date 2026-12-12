@@ -10,6 +10,7 @@ public class PlayerJumpState : PlayerAirState
     {
         base.OnEnter();
         playerController.PlayerMovement.SetPlayerJump();
+        playerController.PlayerAudio.PlayPlayerJumpAudio();
     }
 
 

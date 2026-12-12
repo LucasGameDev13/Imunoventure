@@ -9,49 +9,26 @@ public class PlayerInputsController : MonoBehaviour
     private bool dashInput;
     private bool attackInput;
     private bool powerupInput;
+    private bool interactionInput;
 
-    private void Awake()
-    {
-        gameInputsAction = new GameInputsActions();
-    }
+    private bool inputActivation = true;
 
-    private void OnEnable()
-    {
-        gameInputsAction.Enable();   
-    }
+    public bool InputActivation { get { return inputActivation;  } set { inputActivation = value; } }
 
-    private void OnDisable()
-    {
-        gameInputsAction.Disable();
-    }
+    private void Awake() => gameInputsAction = new GameInputsActions();
+    private void OnEnable() => gameInputsAction.Enable();
+    private void OnDisable() => gameInputsAction.Disable();
 
     private void Update()
     {
-        movementInput = gameInputsAction.Player.Move.ReadValue<Vector2>();
+        movementInput = inputActivation ? gameInputsAction.Player.Move.ReadValue<Vector2>() : Vector2.zero;
     }
 
-    public Vector2 GetPlayerInput()
-    {
-        return movementInput;
-    }
+    public Vector2 GetPlayerInput() => inputActivation ? movementInput : Vector2.zero;
 
-    public bool GetPlayerJumpInput()
-    {
-        return jumpInput = gameInputsAction.Player.Jump.WasPerformedThisFrame();
-    }
-
-    public bool GetPlayerDashInput()
-    {
-        return dashInput = gameInputsAction.Player.Dash.WasPerformedThisFrame();
-    }
-
-    public bool GetPlayerAttackInput()
-    {
-        return attackInput = gameInputsAction.Player.Attack.WasPerformedThisFrame();
-    }
-
-    public bool GetPlayerPowerupInput()
-    {
-        return powerupInput = gameInputsAction.Player.Powerup.WasPerformedThisFrame();
-    }
+    public bool GetPlayerJumpInput() => inputActivation && gameInputsAction.Player.Jump.WasPerformedThisFrame();
+    public bool GetPlayerDashInput() => inputActivation && gameInputsAction.Player.Dash.WasPerformedThisFrame();
+    public bool GetPlayerAttackInput() => inputActivation && gameInputsAction.Player.Attack.WasPerformedThisFrame();
+    public bool GetPlayerPowerupInput() => inputActivation && gameInputsAction.Player.Powerup.WasPerformedThisFrame();
+    public bool GetPlayerInteractionInput() => gameInputsAction.Player.Interaction.WasPerformedThisFrame();
 }

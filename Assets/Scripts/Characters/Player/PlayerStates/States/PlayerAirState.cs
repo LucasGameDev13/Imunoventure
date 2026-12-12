@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerAirState : PlayerStates
 {
+    private float speedMultiplier;
+
     public PlayerAirState(StateMachine _stateMachine, string _animBoolName, PlayerController _playerController) : base(_stateMachine, _animBoolName, _playerController)
     {
     }
@@ -16,9 +18,9 @@ public class PlayerAirState : PlayerStates
     {
         base.OnFixedUpdate();
 
-        float speedMultiplier = playerController.PlayerMovement.MovementSpeedMultiplier;
+        speedMultiplier = playerController.PlayerMovement.MovementSpeedMultiplier;
 
-        playerController.PlayerMovement.SetPlayerMovement(playerController.PlayerInputs.GetPlayerInput(), speedMultiplier);
+        playerController.PlayerMovement.SetMovement(playerController.PlayerInputs.GetPlayerInput(), speedMultiplier);
     }
 
     public override void OnUpdate()

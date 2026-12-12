@@ -9,13 +9,14 @@ public class PlayerWalkState : PlayerGroundState
     public override void OnEnter()
     {
         base.OnEnter();
+        playerController.PlayerAudio.PlayPlayerWalkAudio();
     }
 
     public override void OnFixedUpdate()
     {
         base.OnFixedUpdate();
 
-        playerController.PlayerMovement.SetPlayerMovement(playerController.PlayerInputs.GetPlayerInput());
+        playerController.PlayerMovement.SetMovement(playerController.PlayerInputs.GetPlayerInput());
     }
 
     public override void OnUpdate()
@@ -33,6 +34,7 @@ public class PlayerWalkState : PlayerGroundState
     public override void OnExit()
     {
         base.OnExit();
+        playerController.PlayerAudio.StopPlayerWalkAudio();
     }
 
 }

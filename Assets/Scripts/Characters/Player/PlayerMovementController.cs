@@ -1,18 +1,10 @@
-using System.Collections;
+    using System.Collections;
 using UnityEngine;
 
-public class PlayerMovementController : MonoBehaviour
+public class PlayerMovementController : EntityMovementController
 {
     private PlayerController playerController;
-    private Rigidbody2D rb;
-
-    [Header("Movement Settings")]
-    [SerializeField] private float movementSpeed;
-    [SerializeField][Range(0,1)] private float movementSpeedMultiplier = 1;
-
-    [Header("Attack Settings")]
-    [SerializeField] private Vector2[] attackMovement;
-    private bool isAttacking;
+    
 
     [Header("Jump Settings")]
     [SerializeField] private float jumpForce;
@@ -25,51 +17,54 @@ public class PlayerMovementController : MonoBehaviour
     private bool isDashOnCoolDown;
     private Coroutine dashCo;
 
-    [Header("Knockback Settings")]
-    [SerializeField] private Vector2 knockBackForce;
-    [SerializeField] private float knockBackDuration;
-    [SerializeField] private float knockBackCoolDown;
-    private bool isKnockingBack;
-    private bool canKnockBack = true;
-    private Coroutine knockBackCo;
+    [Header("Layer Settings")]
+    [SerializeField] private string defaultLayerName = "Player";
+    [SerializeField] private string dashLayerName = "DashInvincible";
+    private int defaultLayer;
+    private int dashLayer;
 
-    private int facingDir = 1;
+    private bool skipNextJumpImpulse;
 
-    private bool facingRight = true;
 
     #region Properties
-    public Rigidbody2D Rb { get { return  rb; } }
-    public int FacingDir { get { return facingDir; } }
-    public float MovementSpeedMultiplier { get { return movementSpeedMultiplier; } set { movementSpeedMultiplier = value; } }
+
     public bool IsDashing { get { return isDashing; } }
     public bool CanDash { get { return !isDashing && !isDashOnCoolDown; } }
-    public bool IsKnockingBack { get { return isKnockingBack; } }
+    public bool CanBounce { get { return !isDashing && rb.linearVelocity.y < 0f; } }
     #endregion
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         playerController = GetComponent<PlayerController>();
-        rb = GetComponent<Rigidbody2D>();
+        defaultLayer = LayerMask.NameToLayer(defaultLayerName);
+        dashLayer = LayerMask.NameToLayer(dashLayerName);
     }
 
     public void SetPlayerJump()
     {
-        if (isDashing || isKnockingBack || isAttacking) { return; }
+        if (skipNextJumpImpulse)
+        {
+            skipNextJumpImpulse = false;
+            return;
+        }
+
+        if (isDashing || isKnockingBack || playerController.PlayerCombat.IsAttacking) { return; }
         rb.AddForce(new Vector2(rb.linearVelocity.x, jumpForce), ForceMode2D.Impulse);
     }
 
-    public void SetPlayerMovement(Vector2 _movementInput, float _movementSpeedMultiplier = 1)
+    public override void SetMovement(Vector2 _movementInput, float _movementSpeedMultiplier = 1)
     {
-        if(isDashing || isKnockingBack || isAttacking) { return; }
+        base.SetMovement(_movementInput, _movementSpeedMultiplier);
+        if (isDashing || isKnockingBack || playerController.PlayerCombat.IsAttacking ) { return; }
         rb.linearVelocity = new Vector2(_movementInput.x * movementSpeed * _movementSpeedMultiplier, rb.linearVelocity.y);
         HandleFlip(_movementInput.x);
     }
 
-    public void SetPlayerAttackMoment(bool _isAttacking, int _attackIndex)
+    public void SetPlayerAttackMoment(int _attackIndex)
     {
         if (isDashing || isKnockingBack) { return; }
-        isAttacking = _isAttacking;
-        rb.linearVelocity = new Vector2(attackMovement[_attackIndex].x * movementSpeed, attackMovement[_attackIndex].y);
+        rb.AddForce(new Vector2(attackMovement[_attackIndex].x * facingDir, attackMovement[_attackIndex].y), ForceMode2D.Impulse);
     }
 
     public void ApplyDash()
@@ -121,69 +116,21 @@ public class PlayerMovementController : MonoBehaviour
         dashCo = null;
     }
 
-    public void ApplyKnockBack(float _direction)
+    public void SetDashInvincibility(bool isInvincible)
     {
-        if(isKnockingBack || !canKnockBack) { return; }
-
-        if (knockBackCo != null)
+        if (isInvincible)
         {
-            StopCoroutine(knockBackCo);
+            gameObject.layer = dashLayer;
         }
-
-        knockBackCo = StartCoroutine(SetKnockBack(_direction));
-    }
-
-    private IEnumerator SetKnockBack(float _direction)
-    {
-        canKnockBack = false;
-
-        isKnockingBack = true;
-
-        FaceAttackSource(_direction);
-
-        playerController.PlayerVFX.PlayHitVFX(knockBackDuration + knockBackCoolDown);
-        
-        rb.linearVelocity = Vector2.zero;
-
-        rb.AddForce(new Vector2(knockBackForce.x * _direction, knockBackForce.y), ForceMode2D.Impulse);
-
-        yield return new WaitForSeconds(knockBackDuration);
-
-        isKnockingBack = false;
-
-        rb.linearVelocity = Vector2.zero;
-
-        yield return new WaitForSeconds(knockBackCoolDown);
-
-        canKnockBack = true;
-    }
-
-    private void FaceAttackSource(float _direction)
-    {
-        int attackerDir = _direction > 0 ? -1 : 1;
-
-        if (attackerDir != facingDir)
+        else
         {
-            Flip();
+            gameObject.layer = defaultLayer;
         }
     }
 
-    private void HandleFlip(float _movementHorizontal)
+    public void ApplyBounce(float bounceVelocity)
     {
-        if(_movementHorizontal > 0 && !facingRight)
-        {
-            Flip();
-        }
-        else if(_movementHorizontal < 0 && facingRight)
-        {
-            Flip();
-        }
-    }
-
-    private void Flip()
-    {
-        facingDir *= -1;
-        facingRight = !facingRight;
-        transform.Rotate(0, 180, 0);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, bounceVelocity);
+        skipNextJumpImpulse = true;
     }
 }

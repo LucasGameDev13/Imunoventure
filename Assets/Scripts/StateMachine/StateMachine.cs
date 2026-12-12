@@ -40,4 +40,9 @@ public class StateMachine
     {
         switchOffStateMachine = true;
     }
+
+    public void SwitchStateMachineOn()
+    {
+        switchOffStateMachine = false;
+    }
 }

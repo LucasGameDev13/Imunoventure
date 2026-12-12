@@ -1,76 +1,144 @@
 using UnityEngine;
 
-public class PlayerCollisionController : MonoBehaviour
+public class PlayerCollisionController : EntityCollisionController
 {
     private PlayerController playerController;
 
-    [Header("Ground Check Settings")]
-    [SerializeField] private Transform groundCheckPoint;
-    [SerializeField] private float groundCheckDistance;
-    [SerializeField] private LayerMask groundLayer;
 
-    private bool isGroundChecked;
+    [Header("Interaction Check Settings")]
+    [SerializeField] private GameObject interactionFeedback;
+    private bool isInteractionChecked;
 
-    [Header("Wall Check Settings")]
-    [SerializeField] private Transform wallCheckPoint;
-    [SerializeField] private float wallCheckDistance;
-    [SerializeField] private LayerMask wallLayer;
-    
-    private bool isWallChecked;
 
-    [Header("Attack Check Settings")]
-    [SerializeField] private Transform attackCheckPoint;
-    [SerializeField] private float attackRadius;
-    [SerializeField] private LayerMask enemyLayer;
+    private IInteractable currentInteractable;
 
-    private bool isAttackChecked;
-
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         playerController = GetComponent<PlayerController>();
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        isGroundChecked = Physics2D.Raycast(groundCheckPoint.transform.position, Vector2.down, groundCheckDistance, groundLayer);
+        bool pressed = playerController.PlayerInputs.GetPlayerInteractionInput();
 
-        isWallChecked = Physics2D.Raycast(wallCheckPoint.transform.position, Vector2.right * playerController.PlayerMovement.FacingDir, wallCheckDistance, wallLayer);
+        if (pressed && currentInteractable != null)
+            currentInteractable.ApplyInteraction(true);
 
-        isAttackChecked = Physics2D.OverlapCircle(attackCheckPoint.transform.position, attackRadius, enemyLayer);
+        bool locked = currentInteractable != null && currentInteractable.IsActive;
+        playerController.PlayerInputs.InputActivation = !locked;
     }
 
-    public bool IsGroundChecked()
+    protected override void OnTriggerEnter2D(Collider2D collision)
     {
-        return isGroundChecked;
-    }
+        base.OnTriggerEnter2D(collision);
 
-    public bool IsWallChecked()
-    {
-        return isWallChecked;
-    }
+        IInteractable interactable = collision.GetComponent<IInteractable>();
 
-    public bool IsAttackChecked()
-    {
-        return isAttackChecked;
-    }
+        ICollectible collectible = collision.GetComponent<ICollectible>();
 
-    private void OnDrawGizmos()
-    {
-        #if UNITY_EDITOR
+        if (interactable != null && !interactable.cancelInteraction)
         {
-            
-            if(playerController)
-            {
-                Gizmos.color = Color.red;
-                Gizmos.DrawLine(groundCheckPoint.position, groundCheckPoint.position + Vector3.down * groundCheckDistance);
-
-                Gizmos.color = Color.yellow;
-                Gizmos.DrawLine(wallCheckPoint.position, wallCheckPoint.position + Vector3.right * playerController.PlayerMovement.FacingDir * wallCheckDistance);
-
-                Gizmos.color = Color.blue;
-                Gizmos.DrawWireSphere(attackCheckPoint.position, attackRadius);
-            }
+            currentInteractable = interactable;
+            isInteractionChecked = true;
+            IsIteractionCheckedFeedback(true);
         }
-        #endif
+
+        IsCollectableChecked(collectible);
+    }
+
+    
+
+    protected override void OnTriggerStay2D(Collider2D collision)
+    {
+        base.OnTriggerStay2D(collision);
+
+        IInteractable interactable = collision.GetComponent<IInteractable>();
+
+        if (interactable == null) return;
+
+        if (interactable.cancelInteraction)
+        {
+            if (currentInteractable == interactable) currentInteractable = null;
+            isInteractionChecked = false;
+            IsIteractionCheckedFeedback(false);
+            return;
+        }
+
+        if (currentInteractable == null)
+        {
+            currentInteractable = interactable;
+            isInteractionChecked = true;
+            IsIteractionCheckedFeedback(true);
+        }
+
+        UpdateFeedbackRotation();
+    }
+
+    protected override void OnTriggerExit2D(Collider2D collision)
+    {
+        base.OnTriggerExit2D(collision);
+
+        IInteractable interactable = collision.GetComponent<IInteractable>();
+        if (interactable == null) return;
+
+        if (currentInteractable == interactable) currentInteractable = null;
+
+        isInteractionChecked = false;
+        IsIteractionCheckedFeedback(false);
+
+        if (!interactable.cancelInteraction)
+            interactable.ExitInteraction();
+    }
+
+    public Collider2D[] GetEnemiesInRange()
+    {
+        return Physics2D.OverlapCircleAll(attackCheckPoint.position, attackRadius, enemyLayer);
+    }
+
+    public bool IsInteractionChecked()
+    {
+        return isInteractionChecked;
+    }
+
+    private void IsIteractionCheckedFeedback(bool isInteracted)
+    {
+        interactionFeedback.SetActive(isInteracted);
+    }
+
+    private void UpdateFeedbackRotation()
+    {
+        interactionFeedback.transform.localRotation = Quaternion.identity;
+
+        if (playerController.PlayerMovement.FacingDir == -1)
+        {
+            interactionFeedback.transform.Rotate(0, 180, 0);
+        }
+    }
+
+    private void IsCollectableChecked(ICollectible collectible)
+    {
+        if (collectible != null)
+        {
+            switch (collectible.TypeCollectible)
+            {
+                case CollectibleType.Health:
+                    playerController.PlayerHealth.Heal(collectible.GetCollectibleValue());
+                    GameManagerController.Instance.AudioControl.PlayCollectableHealthAudio();
+                    break;
+
+                case CollectibleType.Coin:
+                    GameManagerController.Instance.GameLogicControl.AddGameScore(Mathf.RoundToInt(collectible.GetCollectibleValue()));
+                    GameManagerController.Instance.AudioControl.PlayCollectableCoinAudio();
+                    break;
+                case CollectibleType.Powerup:
+                    playerController.PlayerVFX.PlayPowerupVFX(collectible.GetCollectibleValue());
+                    GameManagerController.Instance.AudioControl.PlayCollectablePowerupAudio();
+                    break;
+            }
+
+            collectible.Collect();
+        }
     }
 }

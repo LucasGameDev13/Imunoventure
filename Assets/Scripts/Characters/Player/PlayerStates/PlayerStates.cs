@@ -28,11 +28,18 @@ public class PlayerStates : StateController
     {
         base.OnUpdate();
 
-        if(CanDash())
+        if (IsDead())
+        {
+            return;
+        }
+
+        if (CanDash())
         {
             ChangeStateTo(playerController.PlayerStates.PlayerDash);
             return;
         }
+
+        
     }
 
     public override void OnExit()
@@ -53,6 +60,16 @@ public class PlayerStates : StateController
         return true;
     }
 
+    protected bool CanJump()
+    {
+        if (playerController.PlayerInputs.GetPlayerJumpInput() && playerController.PlayerCollision.IsGroundChecked())
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     protected bool CanDash()
     {
         if(playerController.PlayerInputs.GetPlayerDashInput() && playerController.PlayerMovement.CanDash)
@@ -60,6 +77,27 @@ public class PlayerStates : StateController
             return true;
         }
 
+        return false;
+    }
+
+    protected bool CanAttack()
+    {
+        if(playerController.PlayerInputs.GetPlayerAttackInput() && 
+           playerController.PlayerCollision.IsGroundChecked() && 
+          !playerController.PlayerCombat.IsAttackOnCooldown)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    protected bool IsDead()
+    {
+        if(playerController.PlayerHealth.IsDead)
+        {
+            return true;
+        }
         return false;
     }
 }

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0c0b32290b2da49a08d4b76034ec3f, type: 3}
+  m_Name: QuizLevel3
+  m_EditorClassIdentifier: 
+  npcImage: {fileID: 745124630, guid: 88ed57acacb129e4c987895de0853453, type: 3}
+  introLines:
+  - speaker: 0
+    text: "Sabemos que antes da bact\xE9ria come\xE7ar a agir de fato, ela j\xE1
+      era latente."
+  - speaker: 1
+    text: "Sim, ela estava no organismo mas n\xE3o causava sintomas, por isso acabou
+      passando despercebida."
+  - speaker: 0
+    text: "Exatamente. Pensando nisso, o que poder\xEDamos ter feito para evitar
+      todo esse problema l\xE1 no come\xE7o?"
+  question: "O que poder\xEDamos ter feito para evitar ou tratar a infec\xE7\xE3o
+    ainda no seu in\xEDcio (fase latente)?"
+  answers:
+  - "Ter parado de ir ver o Tio Ant\xF4nio."
+  - "Buscar atendimento m\xE9dico precoce."
+  - Ter tomado dipirona regularmente.
+  - Comer mais laranjas (Vitamina C).
+  correctIndex: 1
+  wrongFeedbacks:
+  - "Evitar contato com pessoas doentes evitaria ter adquirido a infec\xE7\xE3o latente,
+    mas n\xE3o impediria que uma infec\xE7\xE3o j\xE1 existente se tornasse ativa."
+  - 
+  - "Com certeza essa n\xE3o \xE9 a resposta. A dipirona n\xE3o serve para isso.
+    E tamb\xE9m n\xE3o \xE9 bom se automedicar desse jeito."
+  - "A vitamina C \xE9 \xF3tima e necess\xE1ria para a sa\xFAde do corpo, mas ela
+    n\xE3o ajudaria a curar ou prevenir esse caso espec\xEDfico."
+  successLines:
+  - speaker: 0
+    text: "Exatamente! Se tiv\xE9ssemos ido ao m\xE9dico, ele poderia ter descoberto
+      a infec\xE7\xE3o cedo e iniciado um tratamento adequado. A passagem est\xE1
+      liberada!"
+  - speaker: 1
+    text: "Perfeito! Diagn\xF3stico precoce e acompanhamento m\xE9dico fazem toda
+      a diferen\xE7a. Vamos em frente!"
+  summaryText: "Investiga\xE7\xE3o da Fase 3 conclu\xEDda: compreendemos que a infec\xE7\xE3o
+    pode come\xE7ar de forma latente (sem sintomas aparentes ap\xF3s o contato com
+    algu\xE9m doente) e que a melhor forma de impedir que ela avance \xE9 procurar
+    o m\xE9dico regularmente para exames e tratamento adequado no in\xEDcio."

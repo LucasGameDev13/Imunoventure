@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0c0b32290b2da49a08d4b76034ec3f, type: 3}
+  m_Name: QuizLevel2
+  m_EditorClassIdentifier: 
+  npcImage: {fileID: 745124630, guid: 88ed57acacb129e4c987895de0853453, type: 3}
+  introLines:
+  - speaker: 0
+    text: "Os outros gl\xF3bulos analisaram o hist\xF3rico do ambiente e o contato
+      que tivemos antes da infec\xE7\xE3o."
+  - speaker: 1
+    text: "Sim, conversamos sobre o contato pr\xF3ximo, a ventila\xE7\xE3o do ambiente
+      e a imuniza\xE7\xE3o."
+  - speaker: 0
+    text: "Ent\xE3o, o que acha? O que poder\xEDamos ter feito para evitar todo esse
+      transtorno com tal invasor?"
+  question: "O que poder\xEDamos ter feito para evitar a infec\xE7\xE3o pela tuberculose?"
+  answers:
+  - Ficar em quartos fechados.
+  - "Tomar ch\xE1s caseiros."
+  - "Ter tomado mais \xE1gua"
+  - Tomar a vacina BCG
+  correctIndex: 3
+  wrongFeedbacks:
+  - "Ao contr\xE1rio! Passar muito tempo em quarto fechado, sem ventila\xE7\xE3o
+    e sem luz solar, facilita a transmiss\xE3o da tuberculose, n\xE3o previne."
+  - "Alguns ch\xE1s at\xE9 podem ajudar levemente na imunidade se tomados regularmente,
+    mas n\xE3o previnem doen\xE7as graves. Al\xE9m disso, n\xE3o se deve sair tomando
+    qualquer coisa sem orienta\xE7\xE3o m\xE9dica."
+  - "N\xE3o. \xC1gua \xE9 muito \xFAtil para a sa\xFAde e previne muitos problemas,
+    mas a tuberculose n\xE3o pode ser evitada apenas com consumo constante de \xE1gua."
+  - 
+  successLines:
+  - speaker: 0
+    text: "Correto! Se tiv\xE9ssemos tomado a vacina da BCG no per\xEDodo de vacina\xE7\xE3o,
+      n\xE3o estar\xEDamos passando por todo esse transtorno. A passagem est\xE1
+      liberada!"
+  - speaker: 1
+    text: "Entendido! Preven\xE7\xE3o com a vacina BCG e ambientes bem ventilados
+      s\xE3o essenciais. Vamos seguir em frente!"
+  summaryText: "Investiga\xE7\xE3o da Fase 2 conclu\xEDda: aprendemos que o contato
+    pr\xF3ximo sem prote\xE7\xE3o e ambientes fechados sem luz solar facilitam o
+    cont\xE1gio, e que a principal forma de preven\xE7\xE3o contra formas graves
+    de tuberculose \xE9 tomar a vacina da BCG."

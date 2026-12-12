@@ -1,31 +1,45 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
-public class PlayerVFXController : MonoBehaviour
+public class PlayerVFXController : EntityVFXController
 {
-    private SpriteRenderer sr;
+    private PlayerController playerController;
+
 
     [Header("Dash Trail Settings")]
     [SerializeField] private GameObject dashGhostPrefab;
     [SerializeField] private float spawnRate = 0.05f;
     private Coroutine dashTrailVFXCo;
 
-    [Header("Hit Settings")]
-    [SerializeField] private Color defaultMaterialColor;
-    [SerializeField] private Color hitMaterialColor;
-    [SerializeField] private float hitBlinkDuration;
+    [Header("Death VFX Settings")]
+    [SerializeField] private ParticleSystem deathVFXParticle;
 
-    private bool isHit;
-    private Coroutine hitVFXCo;
+    [Header("Powerup Settings")]
+    [SerializeField] private Light2D powerupBloomEffect;
+    [SerializeField][Range(0f, 1f)] private float powerupBlinkDuration;
+    [SerializeField][Range(0f, 5f)] private float powerupBlinkIntensity;
+    [SerializeField] private GameObject powerupObject;
 
-    private void Awake()
+    private float powerupBloomIntensityDefault;
+    private Coroutine powerupVFXCo;
+    private Coroutine powerupProgressCo;
+
+    public event Action<float> OnPowerupProgressChanged;
+
+
+    protected override void Awake()
     {
-        sr = GetComponentInChildren<SpriteRenderer>();
+        base.Awake();
+        playerController = GetComponent<PlayerController>();
     }
 
-    private void Start()
+    protected override void Start()
     {
-        defaultMaterialColor = sr.material.color;
+        base.Start();
+
+        powerupBloomIntensityDefault = powerupBloomEffect.intensity;
     }
 
     #region Dash VFX
@@ -60,7 +74,7 @@ public class PlayerVFXController : MonoBehaviour
 
         GhostDashController cloneScript = clone.GetComponent<GhostDashController>();
 
-        cloneScript.SetupCloneVFX(sr.sprite, transform.position, transform.rotation, transform.localScale);
+        cloneScript.SetupCloneVFX(sr.sprite, transform.position, transform.rotation, sr.flipX);
 
         StartCoroutine(cloneScript.FadeoutClone());
     }
@@ -69,39 +83,75 @@ public class PlayerVFXController : MonoBehaviour
 
     #region Hit VFX
 
-    public void PlayHitVFX(float duration)
+
+    protected override IEnumerator ApplyHitEffect(float duration)
     {
-        if(isHit) { return; }
+        playerController.PlayerHealth.IsInvincible = true;
 
-        if (hitVFXCo != null)
-        {
-            StopCoroutine(hitVFXCo);
-        }
+        yield return StartCoroutine(base.ApplyHitEffect(duration));
 
-        hitVFXCo = StartCoroutine(ApplyHitEffect(duration));
+        playerController.PlayerHealth.IsInvincible = false;
     }
 
-    private IEnumerator ApplyHitEffect(float duration)
+    #endregion
+
+    #region Powerup VFX
+
+    public void PlayPowerupVFX(float duration)
     {
-        isHit = true;
+        if (powerupVFXCo != null) StopCoroutine(powerupVFXCo);
+        if (powerupProgressCo != null) StopCoroutine(powerupProgressCo);
 
-        float timer = 0;
+        powerupVFXCo = StartCoroutine(ApplyPowerupEffect(duration));
+        powerupProgressCo = StartCoroutine(UpdatePowerupProgress(duration));
+    }
 
-        while (timer < duration)
+    private IEnumerator ApplyPowerupEffect(float duration)
+    {
+        powerupObject.gameObject.SetActive(true);
+
+        float endTime = Time.time + duration;
+
+        while (Time.time < endTime)
         {
-            sr.material.color = hitMaterialColor;
+            powerupBloomEffect.intensity = powerupBlinkIntensity;
 
-            yield return new WaitForSeconds(hitBlinkDuration);
+            yield return new WaitForSeconds(powerupBlinkDuration);
 
-            sr.material.color = defaultMaterialColor;
+            powerupBloomEffect.intensity = powerupBloomIntensityDefault;
 
-            yield return new WaitForSeconds(hitBlinkDuration);
-
-            timer += hitBlinkDuration * 2;
+            yield return new WaitForSeconds(powerupBlinkDuration);
         }
-        sr.material.color = defaultMaterialColor;
 
-        isHit = false;
+        powerupBloomEffect.intensity = powerupBloomIntensityDefault;
+
+        powerupObject.gameObject.SetActive(false);
+    }
+
+    private IEnumerator UpdatePowerupProgress(float duration)
+    {
+        float endTime = Time.time + duration;
+
+        while (Time.time < endTime)
+        {
+            float timeLeft = endTime - Time.time;
+
+            OnPowerupProgressChanged?.Invoke(Mathf.Clamp01(timeLeft / duration));
+
+            yield return null;
+        }
+
+        OnPowerupProgressChanged?.Invoke(0f);
+    }
+
+    #endregion
+
+    #region Death VFX
+
+    public void PlayDeathVFX()
+    {
+        if(deathVFXParticle == null) return;
+        ParticleSystem deathVFX = Instantiate(deathVFXParticle, transform.position, Quaternion.identity);
     }
 
     #endregion
